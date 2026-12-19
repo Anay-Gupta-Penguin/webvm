@@ -1,3 +1,15 @@
+# Astra Linux
+
+A customised [WebVM](https://github.com/leaningtech/webvm): a real Linux desktop (Alpine, i3) that runs inside your browser, with the Astra look.
+
+**Build and publish it:** Settings → Pages → Source: **GitHub Actions**. Then Actions → **Deploy** → **Run workflow** (the defaults build Astra Linux). The site address appears under the `deploy_to_github_pages` job when it finishes.
+
+What's changed from WebVM: the desktop recipe in `dockerfiles/astra/` (based on leaningtech/alpine-image), the Astra wallpaper `assets/astra_bg.png`, Astra colours for the top bar, windows and terminal, extra apps and puzzle games, and a Deploy workflow that boots desktop images with graphics.
+
+WebVM and CheerpX are made by Leaning Technologies. The public CheerpX engine is free for individual use; organisations need a licence from Leaning Technologies.
+
+---
+
 # WebVM
 
 [![Discord server](https://img.shields.io/discord/988743885121548329?color=%235865F2&logo=discord&logoColor=%23fff)](https://discord.gg/yWRr2YnD9c)

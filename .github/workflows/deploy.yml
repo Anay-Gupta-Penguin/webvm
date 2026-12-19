@@ -11,13 +11,13 @@ on:
         type: string
         description: 'Path to the Dockerfile'
         required: true
-        default: 'dockerfiles/debian_mini'
+        default: 'dockerfiles/astra/Dockerfile'
 
       IMAGE_SIZE:
         type: string
         description: 'Image size, 950M max'
         required: true
-        default: '750M'
+        default: '700M'
 
       DEPLOY_TO_GITHUB_PAGES:
         type: boolean
@@ -176,6 +176,21 @@ jobs:
       #   3. Replace args with the Dockerfile CMD / Entrypoint args.
       #   4. Replace ENV with the container's environment values.
       #   5. Replace CWD with the container's current working directory.
+      # Desktop images (LABEL webvm.desktop="true") boot the full system with graphics.
+      - name: Check for a desktop image
+        shell: bash
+        run: |
+          desktop=$(sudo docker inspect --format='{{ index .Config.Labels "webvm.desktop" }}' $CONTAINER_ID)
+          if [[ "$desktop" == "true" ]]; then
+            echo "Desktop image: booting /sbin/init with graphics"
+            echo 'CMD="/sbin/init"' >> $GITHUB_ENV
+            echo 'ARGS=[]' >> $GITHUB_ENV
+            sed -i 's#export const needsDisplay = false;#export const needsDisplay = true;#' config_github_terminal.js
+            sed -i 's#export const printIntro = true;#export const printIntro = false;#' config_github_terminal.js
+            sed -i 's#uid: 1000,#uid: 0,#; s#gid: 1000#gid: 0#' config_github_terminal.js
+            sed -i 's#cwd: CWD,#cwd: "/",#' config_github_terminal.js
+          fi
+
       - name: Adjust config_github_terminal.js
         run: |
           sed -i 's#IMAGE_URL#"${{ env.IMAGE_NAME }}"#g' config_github_terminal.js
